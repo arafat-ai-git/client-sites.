@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://saltwind-resort.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/rooms.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/booking.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/offers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/dining.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/spa.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/facilities.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/events.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/explore.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/gallery.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/faq.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=deluxe</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=sea-view</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=premium-sea-view</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=family-suite</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=honeymoon-suite</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saltwind-resort.vercel.app/room.html?id=presidential-suite</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
