@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Academic | Alokdhara Model School</title>
+  <meta name="description" content="Classes and sections, subjects for every class, the weekly class routine, the academic calendar and syllabus downloads.">
+  <meta name="theme-color" content="#1d3f8f">
+  <link rel="canonical" href="https://alokdhara-school.vercel.app/academic.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alokdhara Model School">
+  <meta property="og:title" content="Academic | Alokdhara Model School">
+  <meta property="og:description" content="Classes and sections, subjects for every class, the weekly class routine, the academic calendar and syllabus downloads.">
+  <meta property="og:url" content="https://alokdhara-school.vercel.app/academic.html">
+  <meta property="og:image" content="https://alokdhara-school.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>try{var l=localStorage.getItem("inst_site_lang");if(l)document.documentElement.setAttribute("data-lang",l);}catch(e){}</script>
+</head>
+<body data-page="academic" data-title-en="Academic" data-title-bn="একাডেমিক">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html"><span class="l-en">Home</span><span class="l-bn">হোম</span></a> / <span class="l-en">Academic</span><span class="l-bn">একাডেমিক</span></div><h1><span class="l-en">Academic</span><span class="l-bn">একাডেমিক</span></h1><p><span class="l-en">Classes, subjects, routine, academic calendar and syllabus downloads.</span><span class="l-bn">শ্রেণি, বিষয়, রুটিন, একাডেমিক ক্যালেন্ডার ও সিলেবাস ডাউনলোড।</span></p></div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><div><span class="kicker"><span class="l-en">Classes</span><span class="l-bn">শ্রেণিসমূহ</span></span><h2><span class="l-en">Classes and sections</span><span class="l-bn">শ্রেণি ও শাখা</span></h2></div></div>
+  <div class="card tw"><table class="tb"><thead><tr><th><span class="l-en">Class</span><span class="l-bn">শ্রেণি</span></th><th><span class="l-en">Sections</span><span class="l-bn">শাখা</span></th><th class="num"><span class="l-en">Students</span><span class="l-bn">শিক্ষার্থী</span></th><th><span class="l-en">Subjects</span><span class="l-bn">বিষয়</span></th><th><span class="l-en">Class time</span><span class="l-bn">ক্লাসের সময়</span></th></tr></thead><tbody id="classTable"></tbody></table></div>
+</div></section>
+<section class="sec alt" id="subjects"><div class="wrap">
+  <div class="sec-h"><div><span class="kicker"><span class="l-en">Subjects</span><span class="l-bn">বিষয়সমূহ</span></span><h2><span class="l-en">Subjects by class</span><span class="l-bn">শ্রেণিভিত্তিক বিষয়</span></h2></div></div>
+  <div class="tabsx" id="subjTabs"></div><div class="subj" id="subjBox"></div>
+</div></section>
+<section class="sec" id="routine"><div class="wrap">
+  <div class="sec-h"><div><span class="kicker"><span class="l-en">Routine</span><span class="l-bn">রুটিন</span></span><h2><span class="l-en">Class routine</span><span class="l-bn">ক্লাস রুটিন</span></h2><p><span class="l-en">Choose a class to see its weekly routine. The break is from 10:15 to 10:45.</span><span class="l-bn">সাপ্তাহিক রুটিন দেখতে শ্রেণি নির্বাচন করুন। বিরতি ১০:১৫ থেকে ১০:৪৫।</span></p></div><select class="input" id="rtSec" style="max-width:240px" aria-label="Class"></select></div>
+  <div class="card tw" id="rtBox"></div>
+</div></section>
+<section class="sec alt" id="calendar"><div class="wrap grid" style="grid-template-columns:1.3fr 1fr;gap:30px">
+  <div><div class="sec-h"><div><span class="kicker"><span class="l-en">Calendar</span><span class="l-bn">ক্যালেন্ডার</span></span><h2><span class="l-en">Academic calendar</span><span class="l-bn">একাডেমিক ক্যালেন্ডার</span></h2></div></div><div class="card tw"><table class="tb"><thead><tr><th><span class="l-en">Date</span><span class="l-bn">তারিখ</span></th><th><span class="l-en">Occasion</span><span class="l-bn">উপলক্ষ</span></th><th><span class="l-en">Type</span><span class="l-bn">ধরন</span></th></tr></thead><tbody id="calBox"></tbody></table></div></div>
+  <div id="syllabus"><div class="sec-h"><div><span class="kicker"><span class="l-en">Downloads</span><span class="l-bn">ডাউনলোড</span></span><h2><span class="l-en">Syllabus</span><span class="l-bn">সিলেবাস</span></h2></div></div><div class="card" id="sylBox"></div></div>
+</div></section>
+
+</main>
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/db.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

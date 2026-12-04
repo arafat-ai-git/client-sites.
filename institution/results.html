@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Results | Alokdhara Model School</title>
+  <meta name="description" content="Check published exam results with class and roll number. GPA on the 5.00 scale with subject-wise grades.">
+  <meta name="theme-color" content="#1d3f8f">
+  <link rel="canonical" href="https://alokdhara-school.vercel.app/results.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alokdhara Model School">
+  <meta property="og:title" content="Results | Alokdhara Model School">
+  <meta property="og:description" content="Check published exam results with class and roll number. GPA on the 5.00 scale with subject-wise grades.">
+  <meta property="og:url" content="https://alokdhara-school.vercel.app/results.html">
+  <meta property="og:image" content="https://alokdhara-school.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>try{var l=localStorage.getItem("inst_site_lang");if(l)document.documentElement.setAttribute("data-lang",l);}catch(e){}</script>
+</head>
+<body data-page="results" data-title-en="Results" data-title-bn="ফলাফল">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html"><span class="l-en">Home</span><span class="l-bn">হোম</span></a> / <span class="l-en">Results</span><span class="l-bn">ফলাফল</span></div><h1><span class="l-en">Results</span><span class="l-bn">ফলাফল</span></h1><p><span class="l-en">Check the published result of any exam with class and roll number.</span><span class="l-bn">শ্রেণি ও রোল নম্বর দিয়ে যেকোনো প্রকাশিত পরীক্ষার ফলাফল দেখুন।</span></p></div></section>
+<section class="sec"><div class="wrap" style="max-width:920px">
+  <div class="card no-print"><form class="card-b form" id="resForm" novalidate style="grid-template-columns:repeat(4,1fr);align-items:end">
+    <div class="field" style="grid-column:span 2"><label for="rEx"><span class="l-en">Exam</span><span class="l-bn">পরীক্ষা</span></label><select class="input" id="rEx" name="exam"></select></div>
+    <div class="field" style="grid-column:span 2"><label for="rCl"><span class="l-en">Class</span><span class="l-bn">শ্রেণি</span></label><select class="input" id="rCl" name="class"></select><span class="em"><span class="l-en">Choose a class.</span><span class="l-bn">শ্রেণি নির্বাচন করুন।</span></span></div>
+    <div class="field" style="grid-column:span 2"><label for="rSe"><span class="l-en">Section</span><span class="l-bn">শাখা</span></label><select class="input" id="rSe" name="section"></select><span class="em"><span class="l-en">Choose the section.</span><span class="l-bn">শাখা নির্বাচন করুন।</span></span></div>
+    <div class="field"><label for="rRo"><span class="l-en">Roll</span><span class="l-bn">রোল</span></label><input class="input" id="rRo" name="roll" inputmode="numeric" placeholder="e.g. 12"><span class="em"><span class="l-en">Enter the roll.</span><span class="l-bn">রোল দিন।</span></span></div>
+    <button class="btn btn-p" type="submit"><svg class="i" aria-hidden="true"><use href="images/icons.svg#search"/></svg><span class="l-en">Show result</span><span class="l-bn">ফলাফল দেখুন</span></button>
+  </form></div>
+  <div id="resBox" class="mt"></div>
+  <p class="muted mt center no-print"><span class="l-en">Students and guardians can see the full report card, merit position and print the marksheet from the portal.</span><span class="l-bn">শিক্ষার্থী ও অভিভাবকরা পোর্টাল থেকে পূর্ণ রিপোর্ট কার্ড, মেধাক্রম দেখতে ও মার্কশিট প্রিন্ট করতে পারবেন।</span></p>
+</div></section>
+<style>@media (max-width:640px){#resForm{grid-template-columns:1fr 1fr !important} #resForm .field{grid-column:span 2 !important} #resForm .field:nth-of-type(4){grid-column:span 1 !important}}</style>
+</main>
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/db.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

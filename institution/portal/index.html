@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal Login</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1b2d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<div class="login">
+  <section class="login-art" aria-hidden="true">
+    <img id="artLogo" src="" alt="" style="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:6px">
+    <h2 id="artTitle">Everything your school runs on, in one place.</h2>
+    <p>Attendance, fees, results and guardian updates, without the paper registers.</p>
+    <ul>
+      <li><svg class="i"><use href="../images/icons.svg#clipboard"/></svg> One-tap attendance for every class</li>
+      <li><svg class="i"><use href="../images/icons.svg#receipt"/></svg> Fee collection with printed money receipts</li>
+      <li><svg class="i"><use href="../images/icons.svg#award"/></svg> Automatic GPA, merit position and report cards</li>
+      <li><svg class="i"><use href="../images/icons.svg#users"/></svg> Separate portals for teachers, students and guardians</li>
+    </ul>
+  </section>
+  <main class="login-main">
+    <a class="login-brand" href="../index.html"><img id="brandLogo" src="" alt=""><span><b id="brandName"></b><small id="brandSub">Management portal</small></span></a>
+    <h1>Sign in</h1>
+    <p class="muted" style="margin:0">Choose a role to open its portal straight away, or sign in with your own account.</p>
+    <div class="quick" id="quick">
+      <button type="button" data-role="admin"><svg class="i"><use href="../images/icons.svg#settings"/></svg>Admin</button>
+      <button type="button" data-role="teacher"><svg class="i"><use href="../images/icons.svg#briefcase"/></svg>Teacher</button>
+      <button type="button" data-role="accountant"><svg class="i"><use href="../images/icons.svg#calculator"/></svg>Accountant</button>
+      <button type="button" data-role="student"><svg class="i"><use href="../images/icons.svg#cap"/></svg>Student</button>
+      <button type="button" data-role="guardian"><svg class="i"><use href="../images/icons.svg#users"/></svg>Guardian</button>
+    </div>
+    <div class="divider">or sign in with your account</div>
+    <form class="form" id="loginForm" novalidate>
+      <div class="field">
+        <label for="u">User ID</label>
+        <input class="input" id="u" name="u" required autocomplete="username" placeholder="Admin username, teacher ID, student ID or guardian phone">
+        <span class="err-t">Enter your user ID.</span>
+      </div>
+      <div class="field">
+        <label for="p">Password</label>
+        <input class="input" id="p" name="p" type="password" required autocomplete="current-password">
+        <span class="err-t">Enter your password.</span>
+      </div>
+      <p class="small" id="loginErr" style="color:var(--bad);margin:0;display:none">The user ID or password is not correct.</p>
+      <button class="btn btn-p btn-block" type="submit" style="height:44px">Sign in</button>
+      <p class="small muted" style="margin:0">Teachers use their teacher ID (for example T003). Students use their student ID. Guardians use the mobile number given at admission. Forgot your password? Contact the school office.</p>
+    </form>
+    <p class="small muted" style="margin-top:28px"><a href="../index.html">← Back to the website</a></p>
+  </main>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/seed.js"></script>
+<script src="../js/db.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function () {
+  DB.applyTheme();
+  var c = DB.cfg();
+  document.getElementById("brandName").textContent = c.institutionName;
+  document.getElementById("brandLogo").src = DB.logoSrc("../");
+  document.getElementById("artLogo").src = DB.logoSrc("../");
+  if (c.isMadrasa) document.getElementById("artTitle").textContent = "Everything your madrasa runs on, in one place.";
+  document.title = "Portal Login · " + c.institutionName;
+  var s = DB.session(); if (s) { location.replace("app.html"); return; }
+  function go(sess) { if (!sess) return; location.href = "app.html"; }
+  var quick = {
+    admin: function () { return DB.login("admin", "admin123"); },
+    accountant: function () { return DB.login("accounts", "accounts123"); },
+    teacher: function () { var sec = DB.section("c6A"), t = DB.teacher(sec.teacherId) || DB.teachers()[2]; return DB.login(t.id, t.password); },
+    student: function () { var st = DB.students({ sectionId: "c6A" })[0]; return DB.login(st.id, st.password || "student123"); },
+    guardian: function () {
+      var count = {}; DB.students().forEach(function (s) { count[s.guardianPhone] = (count[s.guardianPhone] || 0) + 1; });
+      var ph = Object.keys(count).filter(function (k) { return count[k] > 1; })[0] || DB.students()[0].guardianPhone;
+      return DB.login(ph, (DB.data.guardianPasswords || {})[ph] || "guardian123");
+    }
+  };
+  document.getElementById("quick").addEventListener("click", function (e) { var b = e.target.closest("[data-role]"); if (b) go(quick[b.getAttribute("data-role")]()); });
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = document.getElementById("loginErr"); err.style.display = "none";
+    if (!UI.validate(this)) return;
+    var sess = DB.login(this.u.value, this.p.value);
+    if (!sess) { err.style.display = "block"; this.p.select(); return; }
+    go(sess);
+  });
+})();
+</script>
+</body>
+</html>
