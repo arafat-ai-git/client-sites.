@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhaka-spice-house.vercel.app/sitemap.xml

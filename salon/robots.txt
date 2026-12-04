@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glow-studio-banani.vercel.app/sitemap.xml
