@@ -16,7 +16,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var q = {}; location.search.slice(1).split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || "").replace(/\+/g, " ")); });
   var page = document.body.getAttribute("data-page");
-  var wa = function (text) { var n = String(c.whatsapp || c.phone || "").replace(/\D/g, ""); if (n.indexOf("0") === 0) n = "88" + n; return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : ""); };
+  var waNum = "";
+  var wa = function (text) { return "https://wa.me/" + waNum + (text ? "?text=" + encodeURIComponent(text) : ""); };
+  var waShare = function (text) { return "https://wa.me/?text=" + encodeURIComponent(text); };
 
   var NAV = [
     ["index.html", "Home", "হোম"], ["about.html", "About", "আমাদের কথা"], ["academic.html", "Academic", "একাডেমিক"], ["admission.html", "Admission", "ভর্তি"],
@@ -41,7 +43,7 @@
     var hs = document.getElementById("site-header"); if (hs) hs.outerHTML = ticker + top + head;
     var ff = document.getElementById("site-footer");
     if (ff) ff.outerHTML = '<footer class="site-f"><div class="wrap"><div class="f-grid"><div><div class="f-brand"><img src="' + E(DB.logoSrc("")) + '" alt=""><div><b>' + T(E(nameEn()), E(nameBn())) + '</b><span class="small">' + T("Estd. " + E(c.established), "স্থাপিত " + N(c.established)) + " · EIIN " + NN(c.eiin) + "</span></div></div>" +
-      "<p>" + T("A Class 1–10 " + (c.isMadrasa ? "madrasa" : "school") + " where children learn with care, discipline and good values.", "১ম থেকে ১০ম শ্রেণির একটি " + (c.isMadrasa ? "মাদ্রাসা" : "বিদ্যালয়") + ", যেখানে যত্ন, শৃঙ্খলা ও মূল্যবোধের সাথে শিশুরা শেখে।") + '</p><div class="social">' + (c.facebookUrl ? '<a href="' + E(c.facebookUrl) + '" target="_blank" rel="noopener" aria-label="Facebook">' + I("facebook") + "</a>" : "") + '<a href="' + wa() + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + I("whatsapp") + '</a><a href="mailto:' + E(c.email) + '" aria-label="Email">' + I("mail") + "</a></div></div>" +
+      "<p>" + T("A Class 1–10 " + (c.isMadrasa ? "madrasa" : "school") + " where children learn with care, discipline and good values.", "১ম থেকে ১০ম শ্রেণির একটি " + (c.isMadrasa ? "মাদ্রাসা" : "বিদ্যালয়") + ", যেখানে যত্ন, শৃঙ্খলা ও মূল্যবোধের সাথে শিশুরা শেখে।") + '</p><div class="social">' + (c.facebookUrl ? '<a href="' + E(c.facebookUrl) + '" target="_blank" rel="noopener" aria-label="Facebook">' + I("facebook") + "</a>" : "") + '<a class="wa-link" href="' + wa() + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + I("whatsapp") + '</a><a href="mailto:' + E(c.email) + '" aria-label="Email">' + I("mail") + "</a></div></div>" +
       "<div><h4>" + T("Quick links", "দ্রুত লিংক") + "</h4><ul>" + [["admission.html", "Admission", "ভর্তি"], ["results.html", "Check result", "ফলাফল দেখুন"], ["notices.html", "Notice board", "নোটিশ বোর্ড"], ["academic.html#routine", "Class routine", "ক্লাস রুটিন"], ["academic.html#calendar", "Academic calendar", "একাডেমিক ক্যালেন্ডার"], ["faq.html", "FAQ", "সাধারণ প্রশ্ন"]].map(function (l) { return '<li><a href="' + l[0] + '">' + T(l[1], l[2]) + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + T("For families", "অভিভাবকদের জন্য") + "</h4><ul>" + [["portal/index.html", "Student portal", "শিক্ষার্থী পোর্টাল"], ["portal/index.html", "Guardian portal", "অভিভাবক পোর্টাল"], ["portal/index.html", "Pay fees online", "অনলাইনে বেতন"], ["teachers.html", "Our teachers", "শিক্ষকবৃন্দ"], ["events.html", "Events", "ইভেন্ট"], ["gallery.html", "Photo gallery", "ছবি গ্যালারি"]].map(function (l) { return '<li><a href="' + l[0] + '">' + T(l[1], l[2]) + "</a></li>"; }).join("") + "</ul></div>" +
       '<div><h4>' + T("Contact", "যোগাযোগ") + '</h4><ul class="f-contact"><li>' + I("pin") + "<span>" + T(E(c.address), E(c.addressBn)) + "</span></li><li>" + I("phone") + '<span><a href="tel:' + E(c.phone) + '">' + NN(c.phone) + "</a>" + (c.phone2 ? '<br><a href="tel:' + E(c.phone2) + '">' + NN(c.phone2) + "</a>" : "") + "</span></li><li>" + I("mail") + '<a href="mailto:' + E(c.email) + '">' + E(c.email) + "</a></li><li>" + I("clock") + "<span>" + T("Sat–Thu, 8:00 AM – 2:00 PM", "শনি–বৃহস্পতি, সকাল ৮টা – দুপুর ২টা") + "</span></li></ul></div></div>" +
@@ -49,8 +51,8 @@
       '<a class="wa" href="' + wa(TT("Assalamu alaikum, I would like to know about admission at ", "আসসালামু আলাইকুম, ভর্তি সম্পর্কে জানতে চাই: ") + TT(nameEn(), nameBn())) + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + I("whatsapp") + '</a><button class="to-top" type="button" id="toTop" aria-label="Back to top">' + I("arrow-up") + "</button>";
 
     var nav = $("#nav"), scrim = $("#scrim"), nb = $("#navBtn");
-    var close = function () { nav.classList.remove("open"); scrim.classList.remove("on"); nb.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; };
-    nb.addEventListener("click", function () { nav.classList.add("open"); scrim.classList.add("on"); nb.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; });
+    var close = function () { nav.classList.remove("open"); scrim.classList.remove("on"); nb.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; document.body.classList.remove("menu-open"); };
+    nb.addEventListener("click", function () { nav.classList.add("open"); scrim.classList.add("on"); nb.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; document.body.classList.add("menu-open"); });
     $("#navClose").addEventListener("click", close); scrim.addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     $("#langBtn").addEventListener("click", function () { setLang(bn() ? "en" : "bn"); if ($("select")) location.reload(); });
@@ -147,7 +149,9 @@
     var cal = $("#calBox");
     if (cal) {
       var items = DB.data.holidays.map(function (h) { return { from: h.from, to: h.to, t: h.title, tb: h.titleBn, k: ["Holiday", "ছুটি"] }; }).concat(DB.list("exams").map(function (e) { return { from: e.start, to: e.end, t: e.name, tb: e.nameBn, k: ["Exam", "পরীক্ষা"] }; })).concat(DB.list("events").map(function (e) { return { from: e.date, to: e.date, t: e.title, tb: e.titleBn, k: ["Event", "অনুষ্ঠান"] }; }));
-      items.sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+      var hk = {}; items.forEach(function (x) { if (x.k[0] === "Holiday") hk[x.from] = x; });
+      items = items.filter(function (x) { if (x.k[0] !== "Event" || !hk[x.from]) return true; var h = hk[x.from]; return h.t.split(" ")[0] !== x.t.split(" ")[0] && x.t.indexOf(h.t) < 0; });
+      items.sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : (a.k[0] === "Holiday" ? -1 : 1); });
       cal.innerHTML = items.map(function (x) { return "<tr><td>" + D8(x.from) + (x.to !== x.from ? " – " + D8(x.to) : "") + "</td><td><b>" + T(E(x.t), E(x.tb)) + '</b></td><td><span class="chip' + (x.k[0] === "Holiday" ? " pin" : "") + '">' + T(x.k[0], x.k[1]) + "</span></td></tr>"; }).join("");
     }
     var sy = $("#sylBox"); if (sy) sy.innerHTML = DB.classes().map(function (cl) { return '<div class="dl"><span><b>' + T(E(cl.name) + " syllabus " + DB.currentSession().id, E(cl.nameBn) + "র সিলেবাস " + N(DB.currentSession().id)) + '</b><br><span class="muted small">' + T(DB.subjects(cl.id).length + " subjects · half-yearly and annual exam", N(DB.subjects(cl.id).length) + "টি বিষয় · অর্ধবার্ষিক ও বার্ষিক পরীক্ষা") + '</span></span><a class="btn btn-o btn-sm" href="syllabus.html?class=' + cl.id + '">' + I("download") + T("Download", "ডাউনলোড") + "</a></div>"; }).join("");
@@ -157,13 +161,13 @@
     var cl = DB.cls(q.class) || DB.cls("c6"), box = $("#syl");
     var subs = DB.subjects(cl.id), exs = DB.list("exams").filter(function (e) { return e.kind === "term"; });
     $("#sylTitle").innerHTML = T(E(cl.name) + " syllabus " + DB.currentSession().id, E(cl.nameBn) + "র সিলেবাস " + N(DB.currentSession().id));
-    var ch = {}; DB.list("qbank").forEach(function (x) { if (x.classId === cl.id) (ch[x.subjectId] = ch[x.subjectId] || []).indexOf(x.chapter) < 0 && ch[x.subjectId].push(x.chapter); });
     box.innerHTML = '<div class="tw"><table class="tb"><thead><tr><th>' + T("Subject", "বিষয়") + "</th><th>" + T("Full marks", "পূর্ণমান") + "</th><th>" + T("Pass marks", "পাস নম্বর") + "</th><th>" + T("Half-yearly exam", "অর্ধবার্ষিক পরীক্ষা") + "</th><th>" + T("Annual exam", "বার্ষিক পরীক্ষা") + "</th></tr></thead><tbody>" +
-      subs.map(function (s) { var list = (ch[s.id] || []).sort(); return "<tr><td><b>" + T(E(s.name), E(s.nameBn)) + "</b></td><td>" + NN(s.full) + "</td><td>" + NN(s.pass) + "</td><td>" + (list.length ? E(list.slice(0, Math.ceil(list.length / 2)).join(", ")) : T("Chapters 1 to 6 of the textbook", "পাঠ্যবইয়ের ১ম থেকে ৬ষ্ঠ অধ্যায়")) + "</td><td>" + T("Full textbook", "সম্পূর্ণ পাঠ্যবই") + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      subs.map(function (s) { return "<tr><td><b>" + T(E(s.name), E(s.nameBn)) + "</b></td><td>" + NN(s.full) + "</td><td>" + NN(s.pass) + "</td><td>" + T("Chapters 1–6", "১ম–৬ষ্ঠ অধ্যায়") + "</td><td>" + T("Full book", "সম্পূর্ণ বই") + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<p class="muted mt">' + T("Textbooks are those prescribed by the national curriculum board for the session. Exam dates: ", "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড নির্ধারিত পাঠ্যবই অনুসরণ করা হবে। পরীক্ষার তারিখ: ") + exs.map(function (e) { return T(E(e.name), E(e.nameBn)) + " (" + D8(e.start) + ")"; }).join("; ") + ".</p>";
   };
 
   PAGES.admission = function () {
+    var rel = $("#aRel"); if (rel) rel.innerHTML = [["Islam", "ইসলাম"], ["Hinduism", "হিন্দু"], ["Buddhism", "বৌদ্ধ"], ["Christianity", "খ্রিস্টান"], ["Other", "অন্যান্য"]].map(function (r) { return '<option value="' + r[0] + '">' + TT(r[0], r[1]) + "</option>"; }).join("");
     var ft = $("#feeTable"); if (ft) ft.innerHTML = DB.classes().map(function (cl) { var f = DB.data.fees[cl.id]; return "<tr><td><b>" + T(E(cl.name), E(cl.nameBn)) + '</b></td><td class="num">' + M(f.admission) + '</td><td class="num">' + M(f.session) + '</td><td class="num">' + M(f.tuition) + '</td><td class="num">' + M(f.exam) + "</td></tr>"; }).join("");
     $$("[data-fine]").forEach(function (el) { el.innerHTML = M(c.lateFine); });
     var form = $("#admForm"); if (!form) return;
@@ -180,7 +184,7 @@
       do { id = "APP-" + ny + "-" + DB.pad(n++, 4); } while (DB.get("admissions", id));
       DB.add("admissions", { id: id, date: DB.today(), classId: d.classId, session: ny, name: d.name, nameBn: d.nameBn, gender: d.gender, dob: d.dob, blood: d.blood, religion: d.religion, father: d.father, mother: d.mother, guardianPhone: d.guardianPhone.replace(/[\s-]/g, ""), address: d.address, prevSchool: d.prevSchool, birthReg: d.birthReg, status: "pending", source: "website" });
       var msg = TT("Admission application " + id + "\nStudent: " + d.name + "\nClass: " + DB.clsLabel(d.classId) + "\nGuardian phone: " + d.guardianPhone, "ভর্তির আবেদন " + id + "\nশিক্ষার্থী: " + d.name + "\nশ্রেণি: " + DB.clsLabel(d.classId, true) + "\nঅভিভাবকের ফোন: " + d.guardianPhone);
-      $("#admBox").innerHTML = '<div class="success-box"><div class="big">' + I("check") + "</div><h2>" + T("Application received", "আবেদন গ্রহণ করা হয়েছে") + "</h2><p>" + T("Keep this application number. The office will call you within 2 working days.", "আবেদন নম্বরটি সংরক্ষণ করুন। ২ কর্মদিবসের মধ্যে অফিস থেকে আপনাকে ফোন করা হবে।") + '</p><div class="appno">' + E(id) + '</div><p class="muted">' + T("Next step: bring the birth registration certificate, two passport-size photos and the last report card to the office for the admission exam.", "পরবর্তী ধাপ: ভর্তি পরীক্ষার জন্য জন্ম নিবন্ধন সনদ, দুই কপি পাসপোর্ট সাইজের ছবি ও সর্বশেষ রিপোর্ট কার্ড নিয়ে অফিসে আসুন।") + '</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-p" href="' + wa(msg) + '" target="_blank" rel="noopener">' + I("whatsapp") + T("Also send on WhatsApp", "হোয়াটসঅ্যাপেও পাঠান") + '</a><button class="btn btn-o" type="button" onclick="window.print()">' + I("print") + T("Print", "প্রিন্ট") + "</button></div></div>";
+      $("#admBox").innerHTML = '<div class="success-box"><div class="big">' + I("check") + "</div><h2>" + T("Application received", "আবেদন গ্রহণ করা হয়েছে") + "</h2><p>" + T("Keep this application number. The office will call you within 2 working days.", "আবেদন নম্বরটি সংরক্ষণ করুন। ২ কর্মদিবসের মধ্যে অফিস থেকে আপনাকে ফোন করা হবে।") + '</p><div class="appno">' + E(id) + '</div><p class="muted">' + T("Next step: bring the birth registration certificate, two passport-size photos and the last report card to the office for the admission exam.", "পরবর্তী ধাপ: ভর্তি পরীক্ষার জন্য জন্ম নিবন্ধন সনদ, দুই কপি পাসপোর্ট সাইজের ছবি ও সর্বশেষ রিপোর্ট কার্ড নিয়ে অফিসে আসুন।") + '</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-p wa-link" href="' + wa(msg) + '" target="_blank" rel="noopener">' + I("whatsapp") + T("Also send on WhatsApp", "হোয়াটসঅ্যাপেও পাঠান") + '</a><button class="btn btn-o" type="button" onclick="window.print()">' + I("print") + T("Print", "প্রিন্ট") + "</button></div></div>";
       $("#admBox").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   };
@@ -192,7 +196,7 @@
       if (!n || !n.published) { box.innerHTML = '<div class="empty">' + T("This notice was not found.", "নোটিশটি পাওয়া যায়নি।") + '<p><a href="notices.html">' + T("All notices", "সব নোটিশ") + "</a></p></div>"; chips.remove(); return; }
       chips.remove();
       var cat = CAT[n.category] || [n.category, n.category];
-      box.innerHTML = '<article class="card"><div class="card-b" style="padding:30px"><p><a href="notices.html">← ' + T("All notices", "সব নোটিশ") + '</a></p><span class="chip">' + T(cat[0], cat[1]) + "</span>" + (n.pinned ? ' <span class="chip pin">' + T("Important", "জরুরি") + "</span>" : "") + '<h2 style="margin:12px 0 6px;font-size:26px">' + T(E(n.title), E(n.titleBn)) + '</h2><p class="muted">' + T("Published on ", "প্রকাশের তারিখ: ") + D8(n.date) + '</p><div style="white-space:pre-line;font-size:17px;color:var(--ink)">' + T(E(n.body), E(n.bodyBn || n.body)) + '</div><p class="mt muted">' + T("By order,", "আদেশক্রমে,") + "<br><b>" + T(c.headTitle, c.headTitleBn) + "</b><br>" + T(E(nameEn()), E(nameBn())) + '</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-o btn-sm no-print" onclick="window.print()">' + I("print") + T("Print", "প্রিন্ট") + '</button><a class="btn btn-o btn-sm no-print" href="' + wa(TT(n.title, n.titleBn) + " - " + location.href) + '" target="_blank" rel="noopener">' + I("whatsapp") + T("Share", "শেয়ার") + "</a></div></div></article>";
+      box.innerHTML = '<article class="card"><div class="card-b" style="padding:30px"><p><a href="notices.html">← ' + T("All notices", "সব নোটিশ") + '</a></p><span class="chip">' + T(cat[0], cat[1]) + "</span>" + (n.pinned ? ' <span class="chip pin">' + T("Important", "জরুরি") + "</span>" : "") + '<h2 style="margin:12px 0 6px;font-size:26px">' + T(E(n.title), E(n.titleBn)) + '</h2><p class="muted">' + T("Published on ", "প্রকাশের তারিখ: ") + D8(n.date) + '</p><div style="white-space:pre-line;font-size:17px;color:var(--ink)">' + T(E(n.body), E(n.bodyBn || n.body)) + '</div><p class="mt muted">' + T("By order,", "আদেশক্রমে,") + "<br><b>" + T(c.headTitle, c.headTitleBn) + "</b><br>" + T(E(nameEn()), E(nameBn())) + '</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-o btn-sm no-print" onclick="window.print()">' + I("print") + T("Print", "প্রিন্ট") + '</button><a class="btn btn-o btn-sm no-print" href="' + waShare(TT(n.title, n.titleBn) + " - " + location.href) + '" target="_blank" rel="noopener">' + I("whatsapp") + T("Share", "শেয়ার") + "</a></div></div></article>";
       document.body.setAttribute("data-title-en", n.title); document.body.setAttribute("data-title-bn", n.titleBn || n.title); document.title = docTitle();
       return;
     }
@@ -211,6 +215,7 @@
     cs.innerHTML = '<option value="">' + E(TT("Class", "শ্রেণি")) + "</option>" + DB.classes().map(function (cl) { return '<option value="' + cl.id + '">' + E(TT(cl.name, cl.nameBn)) + "</option>"; }).join("");
     var fillSec = function () { if (!ss) return; ss.innerHTML = '<option value="">' + E(TT("Any section", "যেকোনো শাখা")) + "</option>" + (cs.value ? DB.sections(cs.value).map(function (s) { return '<option value="' + s.id + '">' + E(TT("Section ", "শাখা ") + s.name) + "</option>"; }).join("") : ""); };
     cs.addEventListener("change", fillSec); fillSec();
+    $("[name=roll]", form).placeholder = TT("Roll no.", "রোল নম্বর");
     if (quick) { form.addEventListener("submit", function (e) { e.preventDefault(); if (!cs.value || !$("[name=roll]", form).value) { form.querySelector(cs.value ? "[name=roll]" : "[name=class]").focus(); return; } location.href = "results.html?class=" + cs.value + "&roll=" + encodeURIComponent($("[name=roll]", form).value) + "&exam=" + (exams[0] ? exams[0].id : ""); }); return; }
     if (q.class) { cs.value = q.class; fillSec(); }
     if (q.roll) $("[name=roll]", form).value = q.roll;
@@ -225,7 +230,7 @@
       if (!/^\d+$/.test(roll)) { $("[name=roll]", form).closest(".field").classList.add("err"); return; }
       var r = DB.publicResult(es.value, cs.value, roll, ss.value);
       if (r.error) { out.innerHTML = '<div class="note bad">' + I("alert") + "<div>" + (r.error === "not_published" ? T("This result has not been published yet.", "এই ফলাফল এখনো প্রকাশিত হয়নি।") : T("No student found with this class and roll. Check the roll number and section.", "এই শ্রেণি ও রোলে কোনো শিক্ষার্থী পাওয়া যায়নি। রোল নম্বর ও শাখা আবার দেখুন।")) + "</div></div>"; return; }
-      if (r.matches.length > 1) { out.innerHTML = '<div class="note">' + I("info") + "<div>" + T("This roll exists in more than one section. Please choose the section.", "এই রোল একাধিক শাখায় আছে। অনুগ্রহ করে শাখা নির্বাচন করুন।") + "</div></div>"; ss.closest(".field").classList.add("err"); ss.focus(); return; }
+      if (r.matches.length > 1) { out.innerHTML = '<div class="note">' + I("info") + "<div>" + T("This roll is in more than one section. Tap your section:", "এই রোল একাধিক শাখায় আছে। আপনার শাখা বেছে নিন:") + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + r.matches.map(function (m) { return '<button type="button" class="btn btn-o btn-sm" data-sec="' + m.student.sectionId + '">' + T("Section ", "শাখা ") + E(DB.get("sections", m.student.sectionId) ? DB.get("sections", m.student.sectionId).name : "") + " · " + T(E(m.student.name), E(m.student.nameBn)) + "</button>"; }).join("") + "</div></div></div>"; $$("[data-sec]", out).forEach(function (b) { b.addEventListener("click", function () { ss.value = b.getAttribute("data-sec"); show(); }); }); return; }
       var x = r.matches[0], s = x.student, ex = DB.exam(es.value);
       out.innerHTML = '<div class="card res-card"><div class="res-top"><dl><dt>' + T("Name", "নাম") + "</dt><dd>" + T(E(s.name), E(s.nameBn)) + "</dd><dt>" + T("Class", "শ্রেণি") + "</dt><dd>" + T(E(DB.secLabel(s.sectionId)), E(DB.secLabel(s.sectionId, true))) + "</dd><dt>" + T("Roll", "রোল") + "</dt><dd>" + NN(s.roll) + "</dd><dt>" + T("Exam", "পরীক্ষা") + "</dt><dd>" + T(E(ex.name), E(ex.nameBn)) + "</dd>" + (x.complete ? "<dt>" + T("Position", "মেধাক্রম") + "</dt><dd>" + T(x.posSection + " in section · " + x.posClass + " in class", "শাখায় " + N(x.posSection) + " · শ্রেণিতে " + N(x.posClass)) + "</dd>" : "") + "</dl>" +
         '<div class="gpa' + (x.pass ? "" : " fail") + '"><span>' + T("GPA", "জিপিএ") + "</span><b>" + (x.complete ? NN(x.pass ? x.gpa.toFixed(2) : "0.00") : "—") + "</b><span>" + (x.complete ? (x.pass ? T("Passed · Grade ", "উত্তীর্ণ · গ্রেড ") + E(x.grade) : T("Failed", "অকৃতকার্য")) : T("Incomplete", "অসম্পূর্ণ")) + "</span></div></div>" +
@@ -278,13 +283,17 @@
   PAGES.contact = function () {
     var mp = $("#mapBox"); if (mp && c.mapQuery) mp.innerHTML = '<iframe class="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(c.mapQuery) + '&output=embed"></iframe>';
     var f = $("#contactForm"); if (!f) return;
+    if (!waNum) {
+      var sb = $("[type=submit]", f); if (sb) sb.innerHTML = I("mail") + T("Send message", "মেসেজ পাঠান");
+      var dn = $("#cfDone div"); if (dn) dn.innerHTML = T("Your email app opened with the message. Press send there. You can also call the office.", "আপনার মেসেজসহ ইমেইল অ্যাপ খোলা হয়েছে। সেখানে সেন্ড চাপুন। চাইলে অফিসে ফোনও করতে পারেন।");
+    }
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var ok = true;
       $$(".field", f).forEach(function (x) { x.classList.remove("err"); });
       $$("[required]", f).forEach(function (el) { if (!el.value.trim() || (el.name === "phone" && !/^(\+?88)?01[3-9]\d{8}$/.test(el.value.replace(/[\s-]/g, "")))) { ok = false; el.closest(".field").classList.add("err"); } });
       if (!ok) { $(".field.err .input", f).focus(); return; }
       var d = {}; $$("input, select, textarea", f).forEach(function (el) { d[el.name] = el.value.trim(); });
-      window.open(wa(TT("Name: ", "নাম: ") + d.name + "\n" + TT("Phone: ", "ফোন: ") + d.phone + "\n" + TT("Subject: ", "বিষয়: ") + d.topic + "\n\n" + d.message), "_blank", "noopener");
+      var cmsg = TT("Name: ", "নাম: ") + d.name + "\n" + TT("Phone: ", "ফোন: ") + d.phone + "\n" + TT("Subject: ", "বিষয়: ") + d.topic + "\n\n" + d.message; if (waNum) window.open(wa(cmsg), "_blank", "noopener"); else location.href = "mailto:" + c.email + "?subject=" + encodeURIComponent(d.topic || "Enquiry") + "&body=" + encodeURIComponent(cmsg);
       $("#cfDone").hidden = false; f.reset();
     });
   };
@@ -292,6 +301,8 @@
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     c = DB.cfg(); DB.applyTheme();
+    waNum = (function () { var n = String(c.whatsapp || c.phone || "").replace(/\D/g, ""); if (n.indexOf("0") === 0) n = "88" + n; return /^8801\d{9}$/.test(n) ? n : ""; })();
+    html.classList.toggle("no-wa", !waNum);
     var saved = localStorage.getItem("inst_site_lang");
     html.setAttribute("data-lang", saved || "en"); html.lang = saved === "bn" ? "bn" : "en";
     shell(); fillCfg();

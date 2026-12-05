@@ -111,7 +111,6 @@
     return [
       [y + "-01-01", y + "-01-01", "New Year's Book Day", "নববর্ষ ও বই উৎসব"],
       [y + "-02-21", y + "-02-21", "International Mother Language Day", "আন্তর্জাতিক মাতৃভাষা দিবস"],
-      [y + "-03-17", y + "-03-17", "Birthday of the Father of the Nation", "জাতির পিতার জন্মদিন"],
       [y + "-03-15", y + "-03-31", "Ramadan and Eid-ul-Fitr vacation", "রমজান ও ঈদুল ফিতরের ছুটি"],
       [y + "-03-26", y + "-03-26", "Independence Day", "স্বাধীনতা দিবস"],
       [y + "-04-14", y + "-04-14", "Pohela Boishakh", "পহেলা বৈশাখ"],
