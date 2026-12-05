@@ -8,6 +8,7 @@ Static business websites (plain HTML, CSS and JS, no build step). Each folder is
 | `salon/` | Glow Studio, a women's beauty salon in Banani |
 | `hotel/` | Saltwind Resort & Spa, a 14-page beach resort site on Marine Drive, Cox's Bazar |
 | `institution/` | Alokdhara Model School: a 13-page school or madrasa website plus a full Class 1–10 management portal |
+| `shop/` | Sutorong: a 15-page fashion store (saree, panjabi, three-piece, kurti, kids wear) with cart, wishlist, checkout and order tracking |
 
 ## Before going live
 1. Set the phone number, WhatsApp number and links in each site's `js/config.js`.
@@ -15,7 +16,7 @@ Static business websites (plain HTML, CSS and JS, no build step). Each folder is
 3. If the site uses a custom domain, replace the `*.vercel.app` address in the HTML pages (canonical and og tags), `robots.txt` and `sitemap.xml`.
 
 ## Deploy on Vercel
-New Project → import this repo → set **Root Directory** to `restaurant` (or `salon`, `hotel`, `institution`) → Framework: **Other** → Deploy. There's no build command and no output directory to set.
+New Project → import this repo → set **Root Directory** to `restaurant` (or `salon`, `hotel`, `institution`, `shop`) → Framework: **Other** → Deploy. There's no build command and no output directory to set.
 
 ## Run locally
 ```
@@ -64,3 +65,24 @@ Change every password in **Settings → Users** before handing over.
 - SMS gateway (paid, per SMS): to actually send the absent and due reminders that the portal now queues.
 - bKash or Nagad merchant payment gateway (paid): for online fee payment from the family app.
 - A custom domain such as `school-name.edu.bd` (optional).
+
+## Shop: fashion store
+A customer-facing store with no backend. The shop name, colours and numbers are placeholders you replace for each client.
+
+| File | What's in it |
+|---|---|
+| `shop/js/config.js` | Shop name (English and Bangla), logo, tagline, colours, phones, WhatsApp, email, Facebook, Messenger, Instagram, YouTube, address, hours, delivery charges and days, free-delivery limit, bKash and Nagad numbers, coupon codes, flash sale end time, home slider, festival banner (`activeFestival`: `eid`, `puja` or `boishakh`), top announcements, order ID prefix, site URL and the footer credit link (`developerUrl`) |
+| `shop/js/products.js` | Categories and all products: name, category, fabric, price, old price, flash sale price, colours, sizes, stock per size, photos, tags (`new`, `best`), festival collections, rating, sold count, SKU, description and details |
+| `shop/js/locations.js` | All 64 districts and their upazilas for the checkout address form |
+
+**How orders work.** The bag, wishlist and past orders are saved in the customer's browser. When a customer places an order, WhatsApp opens with the full order (items, total, address, payment and bKash or Nagad Transaction ID) addressed to the shop's WhatsApp number, and they land on a confirmation page with the order ID. The Track Order page works out a status timeline from the order date, as a guide. Delivery is charged automatically: districts in `insideDistricts` get the inside charge, every other district gets the outside charge.
+
+**Adding a product.** Copy one line in `products.js`, give it a new `id`, and put its photos in `shop/images/products/` as `<id>-1.jpg` and `<id>-2.jpg`. Set a size's stock to `0` to show it as sold out. Add the product link to `sitemap.xml` if you want it listed.
+
+**For real use later**
+- Admin panel to add products, change stock and manage orders.
+- Supabase database so orders, stock and reviews are shared across all devices.
+- Payment gateway (bKash or Nagad merchant API, or a card gateway) for automatic online payment.
+- Courier API to book parcels and track them for real.
+- SMS for order confirmation and delivery updates.
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track order</title>
+<meta name="description" content="Track the status of your order.">
+<meta name="theme-color" content="#151515">
+<link rel="canonical" href="https://sutorong-shop.vercel.app/track.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Track order">
+<meta property="og:description" content="Track the status of your order.">
+<meta property="og:image" content="https://sutorong-shop.vercel.app/images/og-image.jpg">
+<meta property="og:url" content="https://sutorong-shop.vercel.app/track.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="track" data-title="Track order">
+<div id="hdr"></div>
+<main id="main">
+<div class="ph-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Track order</div><h1>Track your order</h1><p>Enter your order ID and the mobile number you used at checkout.</p></div></div><div class="wrap" style="padding:26px 16px 70px;max-width:820px">
+<form class="track-form" id="trF" novalidate>
+<div class="field"><label for="tId">Order ID</label><input class="in" id="tId" placeholder="e.g. SR261205-4821" autocomplete="off" style="text-transform:uppercase"><span class="e">Please enter a valid order ID.</span></div>
+<div class="field"><label for="tPhone">Mobile number</label><input class="in" id="tPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"><span class="e">Enter the 11-digit number you ordered with.</span></div>
+<button class="btn" type="submit" style="margin-bottom:22px">Track</button>
+</form>
+<div id="trOut"></div>
+<div id="myOrders"></div>
+<p class="small muted mt">Your order ID is on the confirmation page and in the WhatsApp message you sent us. Can't find it? <a data-wa="Hi, I need help finding my order.">Ask us on WhatsApp</a>.</p>
+</div>
+</main>
+<div id="ftr"></div>
+</body>
+</html>

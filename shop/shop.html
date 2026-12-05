@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop all</title>
+<meta name="description" content="Browse sarees, panjabi, three-piece, kurti and kids wear. Filter by size, colour, fabric and price.">
+<meta name="theme-color" content="#151515">
+<link rel="canonical" href="https://sutorong-shop.vercel.app/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop all">
+<meta property="og:description" content="Browse sarees, panjabi, three-piece, kurti and kids wear. Filter by size, colour, fabric and price.">
+<meta property="og:image" content="https://sutorong-shop.vercel.app/images/og-image.jpg">
+<meta property="og:url" content="https://sutorong-shop.vercel.app/shop.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="shop">
+<div id="hdr"></div>
+<main id="main">
+<div class="ph-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <span id="shopCrumb">Shop all</span></div><h1 id="shopTitle">Shop all</h1><p id="shopSub" hidden></p></div></div>
+<div class="wrap">
+<div class="shop-bar"><div class="l"><button class="fbtn" type="button" id="fBtn" aria-controls="fD"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter <span class="n" id="fN" hidden></span></button><span class="result-n" id="resN"></span></div>
+<label class="sr" for="sort">Sort by</label><select id="sort"><option value="featured">Featured</option><option value="new">Newest</option><option value="popular">Best selling</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="discount">Biggest discount</option></select></div>
+<div class="chips" id="chips" hidden></div>
+<div class="shop-layout" style="padding:18px 0 60px">
+<aside class="filters" id="fSide" aria-label="Filters"></aside>
+<div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="noRes" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>No products found</h3><p>Try removing a filter or searching for something else.</p></div>
+<div class="grid g4 mt" id="noResAlt"></div>
+<div class="more-wrap" id="moreWrap" hidden><p></p><button class="btn o" type="button" id="more">Load more</button></div>
+</div></div></div>
+<aside class="drawer l" id="fD" aria-label="Filters"><div class="drawer-h"><h3>Filters</h3><button class="icon-btn" type="button" data-close aria-label="Close filters"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="drawer-b" id="fDrawer"></div><div class="drawer-f" style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><button class="btn o" type="button" id="fReset">Reset</button><button class="btn" type="button" id="fShow">Show results</button></div></aside>
+</main>
+<div id="ftr"></div>
+</body>
+</html>

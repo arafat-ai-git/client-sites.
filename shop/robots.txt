@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /order.html
+Disallow: /cart.html
+
+Sitemap: https://sutorong-shop.vercel.app/sitemap.xml
